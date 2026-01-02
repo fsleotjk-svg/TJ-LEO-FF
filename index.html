@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>FF Real Sensitivity – Custom Phone</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+    margin:0;
+    font-family:Arial,Helvetica,sans-serif;
+    background:#020617;
+    color:#fff;
+}
+.container{
+    max-width:420px;
+    margin:auto;
+    padding:20px;
+}
+h2{
+    text-align:center;
+    color:#22c55e;
+}
+.box,.result{
+    background:#020024;
+    padding:15px;
+    border-radius:12px;
+    margin-bottom:15px;
+}
+label{display:block;margin-top:10px;}
+input[type=range],input[type=text]{width:100%;}
+input[type=text]{
+    padding:8px;
+    border-radius:8px;
+    border:none;
+    margin-top:5px;
+}
+button{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:10px;
+    background:#22c55e;
+    color:#000;
+    font-size:16px;
+    font-weight:bold;
+    margin-top:15px;
+}
+.val{float:right;color:#22c55e;}
+</style>
+</head>
+
+<body>
+<div class="container">
+<h2>FF Sensitivity (REAL)</h2>
+
+<div class="box">
+
+<label>Phone Name</label>
+<input type="text" id="phone" placeholder="e.g. Redmi Note 12">
+
+<label>Recoil Control <span id="rV" class="val">20%</span></label>
+<input type="range" min="0" max="100" value="20" id="recoil">
+
+<label>Aim Stability <span id="aV" class="val">85%</span></label>
+<input type="range" min="0" max="100" value="85" id="aim">
+
+<label>Headshot Precision <span id="hV" class="val">90%</span></label>
+<input type="range" min="0" max="100" value="90" id="head">
+
+<button onclick="generate()">Generate Sensitivity</button>
+</div>
+
+<div class="result" id="out">
+Waiting…
+</div>
+</div>
+
+<script>
+const r=document.getElementById("recoil"),
+      a=document.getElementById("aim"),
+      h=document.getElementById("head");
+
+r.oninput=()=>rV.innerText=r.value+"%";
+a.oninput=()=>aV.innerText=a.value+"%";
+h.oninput=()=>hV.innerText=h.value+"%";
+
+function clamp(x){
+    return Math.max(0,Math.min(200,Math.round(x)));
+}
+
+function generate(){
+
+    let phoneName = document.getElementById("phone").value || "Unknown Phone";
+
+    /* REAL FREE FIRE BALANCE LOGIC */
+    let recoilEffect = (100 - r.value) * 0.6;
+    let aimEffect = a.value * 1.0;
+    let headEffect = h.value * 1.1;
+
+    let general = clamp(85 + aimEffect - recoilEffect);
+    let redDot = clamp(95 + headEffect - recoilEffect);
+    let scope2x = clamp(70 + aimEffect * 0.8);
+    let scope4x = clamp(55 + aimEffect * 0.65);
+    let awm = clamp(45 + headEffect * 0.6);
+    let freeLook = clamp(65 + aimEffect * 0.7);
+
+    out.innerHTML = `
+    <b>PHONE:</b> ${phoneName}<br><br>
+    <b>REAL FF SENSITIVITY</b><br><br>
+    General: <b>${general}</b><br>
+    Red Dot: <b>${redDot}</b><br>
+    2x Scope: <b>${scope2x}</b><br>
+    4x Scope: <b>${scope4x}</b><br>
+    AWM Scope: <b>${awm}</b><br>
+    Free Look: <b>${freeLook}</b><br><br>
+    <small>Balanced • Universal • Real Gameplay</small>
+    `;
+}
+</script>
+</body>
+</html>
